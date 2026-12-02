@@ -1,0 +1,29 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}Контакты — Мой Магазин{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h1 class="mb-4">Контакты</h1>
+        <p class="text-muted">Оставьте ваше сообщение, и мы свяжемся с вами в ближайшее время.</p>
+
+        <form method="post" class="card p-4 shadow-sm">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="name" class="form-label">Имя</label>
+                <input type="text" name="name" class="form-control" id="name" placeholder="Ваше имя" required>
+            </div>
+            <div class="mb-3">
+                <label for="phone" class="form-label">Телефон</label>
+                <input type="text" name="phone" class="form-control" id="phone" placeholder="+7 (999) 000-00-00" required>
+            </div>
+            <div class="mb-3">
+                <label for="message" class="form-label">Сообщение</label>
+                <textarea name="message" class="form-control" id="message" rows="3" placeholder="Текст сообщения" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Отправить</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
