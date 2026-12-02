@@ -1,72 +1,29 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Контакты — Магазин</title>
-    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
-</head>
-<body>
+{% extends 'catalog/base.html' %}
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-    <div class="container">
-        <a class="navbar-brand" href="/">Мой Магазин</a>
-        <div class="navbar-nav">
-            <a class="nav-link" href="/">Главная</a>
-            <a class="nav-link active" href="/contacts/">Контакты</a>
-        </div>
-    </div>
-</nav>
+{% block title %}Контакты — Мой Магазин{% endblock %}
 
-<div class="container">
-    <h1 class="mb-4">Контактная информация</h1>
-    <div class="row">
-        <div class="col-md-6 mb-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">Наши данные</h5>
-                    <p class="card-text"><strong>Адрес:</strong> г. Москва, ул. Примерная, д. 10</p>
-                    <p class="card-text"><strong>Телефон:</strong> +7 (999) 123-45-67</p>
-                    <p class="card-text"><strong>Email:</strong> info@example.com</p>
-                    <p class="card-text"><strong>Режим работы:</strong> Пн–Пт с 9:00 до 18:00</p>
-                </div>
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h1 class="mb-4">Контакты</h1>
+        <p class="text-muted">Оставьте ваше сообщение, и мы свяжемся с вами в ближайшее время.</p>
+
+        <form method="post" class="card p-4 shadow-sm">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="name" class="form-label">Имя</label>
+                <input type="text" name="name" class="form-control" id="name" placeholder="Ваше имя" required>
             </div>
-        </div>
-
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">Напишите нам</h5>
-
-                    {% if success %}
-                        <div class="alert alert-success" role="alert">
-                            Спасибо, <strong>{{ user_name }}</strong>! Ваше сообщение успешно отправлено.
-                        </div>
-                    {% endif %}
-
-                    <form method="post">
-                        {% csrf_token %}
-                        <div class="mb-3">
-                            <label for="name" class="form-label">Ваше имя</label>
-                            <input type="text" class="form-control" id="name" name="name" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="phone" class="form-label">Телефон</label>
-                            <input type="text" class="form-control" id="phone" name="phone" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="message" class="form-label">Сообщение</label>
-                            <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Отправить</button>
-                    </form>
-                </div>
+            <div class="mb-3">
+                <label for="phone" class="form-label">Телефон</label>
+                <input type="text" name="phone" class="form-control" id="phone" placeholder="+7 (999) 000-00-00" required>
             </div>
-        </div>
+            <div class="mb-3">
+                <label for="message" class="form-label">Сообщение</label>
+                <textarea name="message" class="form-control" id="message" rows="3" placeholder="Текст сообщения" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Отправить</button>
+        </form>
     </div>
 </div>
-
-<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
-</body>
-</html>
+{% endblock %}
