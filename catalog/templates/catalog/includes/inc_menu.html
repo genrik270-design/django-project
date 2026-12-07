@@ -1,0 +1,14 @@
+<header class="p-3 bg-dark text-white">
+    <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-between">
+            <a href="{% url 'catalog:home' %}" class="text-white text-decoration-none fs-4">
+                Мой Магазин
+            </a>
+            <ul class="nav">
+                <li><a href="{% url 'catalog:home' %}" class="nav-link px-2 text-white">Главная</a></li>
+                <li><a href="{% url 'blog:post_list' %}" class="nav-link px-2 text-white">Блог</a></li>
+                <li><a href="{% url 'catalog:contacts' %}" class="nav-link px-2 text-white">Контакты</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
