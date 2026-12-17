@@ -6,6 +6,7 @@
 <div class="p-5 mb-4 bg-light rounded-3 text-center">
     <h1 class="display-5 fw-bold">Добро пожаловать в наш каталог!</h1>
     <p class="fs-4 text-muted">Здесь вы найдёте лучшие товары по отличным ценам.</p>
+    <a href="{% url 'catalog:product_create' %}" class="btn btn-success btn-lg me-2">Создать продукт</a>
     <a href="{% url 'catalog:contacts' %}" class="btn btn-primary btn-lg">Связаться с нами</a>
 </div>
 
