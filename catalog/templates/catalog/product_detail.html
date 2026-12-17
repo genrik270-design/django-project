@@ -19,7 +19,11 @@
                 <hr>
                 <p class="text-muted small mb-1">Дата создания: {{ product.created_at|date:"d.m.Y H:i" }}</p>
                 <p class="text-muted small mb-4">Последнее обновление: {{ product.updated_at|date:"d.m.Y H:i" }}</p>
+                <div class="d-flex gap-2">
                 <a href="{% url 'catalog:home' %}" class="btn btn-secondary">← Назад в каталог</a>
+                <a href="{% url 'catalog:product_update' product.pk %}" class="btn btn-warning">Редактировать</a>
+                <a href="{% url 'catalog:product_delete' product.pk %}" class="btn btn-danger">Удалить</a>
+                </div>
             </div>
         </div>
     </div>

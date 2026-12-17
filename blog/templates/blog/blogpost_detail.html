@@ -1,0 +1,25 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}{{ post.title }} — Блог{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    {% if post.preview %}
+        <img src="{{ post.preview.url }}" class="card-img-top" alt="{{ post.title }}" style="max-height: 400px; object-fit: cover;">
+    {% endif %}
+    <div class="card-body">
+        <h1 class="card-title">{{ post.title }}</h1>
+        <p class="text-muted small">
+            Опубликовано: {{ post.created_at|date:"d.m.Y H:i" }} | Просмотров: {{ post.views_count }}
+        </p>
+        <hr>
+        <p class="card-text" style="white-space: pre-line;">{{ post.content }}</p>
+        <hr>
+        <div class="d-flex gap-2">
+            <a href="{% url 'blog:post_list' %}" class="btn btn-secondary">← К списку статей</a>
+            <a href="{% url 'blog:post_update' post.pk %}" class="btn btn-warning">Редактировать</a>
+            <a href="{% url 'blog:post_delete' post.pk %}" class="btn btn-danger">Удалить</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
